@@ -282,7 +282,7 @@
       border-color: #b8f59c #2b731a #2b731a #b8f59c;
     }
 
-    /* === FORM REQUEST VIA WHATSAPP === */
+    /* === FORM REQUEST VIA WHATSAPP (TETAP ADA) === */
     #request-dlc {
       text-align: center;
       padding: 60px 20px;
@@ -337,7 +337,7 @@
     }
 
     .wa-submit-btn {
-      background: #25D366; /* Warna hijau WhatsApp */
+      background: #25D366;
       color: white;
       border: 4px solid #85e085 #128C7E #128C7E #85e085;
       padding: 16px 30px;
@@ -358,12 +358,12 @@
       border-color: #a0f0a0 #0f6b5f #0f6b5f #a0f0a0;
     }
 
-    /* Tombol WA melayang (opsional) */
-    .wa-float {
+    /* === TOMBOL REPORT BUG MELAYANG (BARU) === */
+    .report-float {
       position: fixed;
       bottom: 30px;
       right: 30px;
-      background: #25D366;
+      background: #ff5722; /* Warna oranye untuk bug */
       color: white;
       width: 70px;
       height: 70px;
@@ -371,19 +371,49 @@
       text-align: center;
       line-height: 70px;
       font-size: 30px;
-      box-shadow: 4px 4px 0 #128C7E;
-      border: 4px solid #85e085 #128C7E #128C7E #85e085;
+      box-shadow: 4px 4px 0 #b33e1a;
+      border: 4px solid #ff9e7a #b33e1a #b33e1a #ff9e7a;
       transition: 0.1s;
       z-index: 999;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: float 2s infinite ease-in-out;
     }
 
-    .wa-float:hover {
+    .report-float:hover {
       transform: translate(-4px, -4px);
-      box-shadow: 8px 8px 0 #128C7E;
+      box-shadow: 8px 8px 0 #b33e1a;
+    }
+
+    /* Animasi sedikit menarik perhatian */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Tooltip sederhana */
+    .report-float::after {
+      content: "Report Bug/Saran";
+      position: absolute;
+      right: 80px;
+      background: #333;
+      color: white;
+      font-size: 8px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      font-family: 'Press Start 2P', cursive;
+      border: 2px solid #666;
+    }
+
+    .report-float:hover::after {
+      opacity: 1;
     }
 
     /* === FOOTER === */
@@ -418,7 +448,7 @@
         padding: 10px;
         gap: 20px;
       }
-      .wa-float {
+      .report-float {
         width: 55px;
         height: 55px;
         font-size: 24px;
@@ -469,13 +499,12 @@
     <a href="#request-dlc" class="request-btn">📩 Request DLC via WA</a>
   </div>
 
-  <!-- FORM REQUEST VIA WHATSAPP -->
+  <!-- FORM REQUEST VIA WHATSAPP (TETAP ADA) -->
   <section id="request-dlc">
     <h2>Request DLC via WhatsApp</h2>
     <div class="wa-form">
       <form id="waRequestForm">
         <input type="text" id="namaDLC" name="namaDLC" placeholder="Nama DLC" required>
-        <!-- Link sekarang wajib diisi -->
         <textarea id="linkDLC" name="linkDLC" placeholder="Link Marketplace (wajib diisi)" rows="3" required></textarea>
         <button type="submit" class="wa-submit-btn">
           <span>📱</span> Kirim ke WhatsApp
@@ -485,8 +514,8 @@
     </div>
   </section>
 
-  <!-- Tombol WhatsApp Melayang (opsional) -->
-  <a href="https://wa.me/60165793495?text=Halo%20saya%20ingin%20tanya%20soal%20DLC%20Minecraft" class="wa-float" target="_blank">💬</a>
+  <!-- TOMBOL REPORT BUG MELAYANG (BARU) -->
+  <a href="#" id="reportBugBtn" class="report-float" title="Report Bug/Saran">🐞</a>
 
   <footer>
     &copy; 2025 • By Kelvern • Marketplace DLC Free
@@ -524,32 +553,39 @@
       }
     });
 
-    // Form Request WhatsApp (dengan validasi)
+    // Form Request WhatsApp (TETAP)
     document.getElementById('waRequestForm').addEventListener('submit', function(e) {
-      e.preventDefault(); // Mencegah refresh halaman
+      e.preventDefault();
 
       const namaDLC = document.getElementById('namaDLC').value.trim();
       const linkDLC = document.getElementById('linkDLC').value.trim();
 
-      // Validasi (sebenarnya sudah di-handle oleh atribut required, tapi tetap kita cek)
       if (namaDLC === '' || linkDLC === '') {
         alert('Nama DLC dan Link Marketplace harus diisi!');
         return;
       }
 
-      // Format pesan sesuai permintaan
       const pesan = `*📩 Request*\n\nName : ${namaDLC}\nLink Marketplace : ${linkDLC}`;
-
-      // Encode untuk URL
       const pesanEncoded = encodeURIComponent(pesan);
-
-      // Nomor WhatsApp (tanpa +, tanpa spasi)
       const nomorWA = '60165793495';
-
-      // Buat URL WhatsApp
       const urlWA = `https://wa.me/${nomorWA}?text=${pesanEncoded}`;
+      window.open(urlWA, '_blank');
+    });
 
-      // Buka di tab baru
+    // TOMBOL REPORT BUG (BARU)
+    document.getElementById('reportBugBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+
+      // Format pesan untuk report bug
+      const intro = "Halo bang, saya mau report bug:\n\n";
+      const deskripsi = "[Jelaskan bug yang kamu temukan di sini]\n\n";
+      const instruksiFoto = "*(Jangan lupa kirim foto pendukung di chat ini setelah pesan terkirim)*";
+      
+      const pesan = `${intro}${deskripsi}${instruksiFoto}`;
+      const pesanEncoded = encodeURIComponent(pesan);
+      const nomorWA = '60165793495'; // Ganti dengan nomor Anda
+      const urlWA = `https://wa.me/${nomorWA}?text=${pesanEncoded}`;
+      
       window.open(urlWA, '_blank');
     });
   </script>
