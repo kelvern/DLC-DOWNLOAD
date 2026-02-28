@@ -358,12 +358,12 @@
       border-color: #a0f0a0 #0f6b5f #0f6b5f #a0f0a0;
     }
 
-    /* === TOMBOL REPORT BUG MELAYANG (BARU) === */
+    /* === TOMBOL REPORT/SARAN MELAYANG (BARU) === */
     .report-float {
       position: fixed;
       bottom: 30px;
       right: 30px;
-      background: #ff5722; /* Warna oranye untuk bug */
+      background: #ff5722; /* Warna oranye untuk report */
       color: white;
       width: 70px;
       height: 70px;
@@ -396,7 +396,7 @@
 
     /* Tooltip sederhana */
     .report-float::after {
-      content: "Report Bug/Saran";
+      content: "Report / Saran";
       position: absolute;
       right: 80px;
       background: #333;
@@ -514,8 +514,8 @@
     </div>
   </section>
 
-  <!-- TOMBOL REPORT BUG MELAYANG (BARU) -->
-  <a href="#" id="reportBugBtn" class="report-float" title="Report Bug/Saran">🐞</a>
+  <!-- TOMBOL REPORT/SARAN MELAYANG (BARU) -->
+  <a href="#" id="reportBugBtn" class="report-float" title="Report Bug / Saran">📢</a>
 
   <footer>
     &copy; 2025 • By Kelvern • Marketplace DLC Free
@@ -572,18 +572,19 @@
       window.open(urlWA, '_blank');
     });
 
-    // TOMBOL REPORT BUG (BARU)
+    // TOMBOL REPORT/SARAN (BARU)
     document.getElementById('reportBugBtn').addEventListener('click', function(e) {
       e.preventDefault();
 
-      // Format pesan untuk report bug
-      const intro = "Halo bang, saya mau report bug:\n\n";
-      const deskripsi = "[Jelaskan bug yang kamu temukan di sini]\n\n";
-      const instruksiFoto = "*(Jangan lupa kirim foto pendukung di chat ini setelah pesan terkirim)*";
+      // Template pesan yang lebih umum untuk report/saran/dll
+      const intro = "Halo bang, saya ingin:\n\n";
+      const pilihan = "[report bug / memberi saran / dll]\n\n";
+      const deskripsi = "Tulis pesan Anda di sini...\n\n";
+      const instruksiFoto = "*(Jika perlu, kirim foto pendukung setelah pesan ini.)*";
       
-      const pesan = `${intro}${deskripsi}${instruksiFoto}`;
+      const pesan = `${intro}${pilihan}${deskripsi}${instruksiFoto}`;
       const pesanEncoded = encodeURIComponent(pesan);
-      const nomorWA = '60165793495'; // Ganti dengan nomor Anda
+      const nomorWA = '60165793495';
       const urlWA = `https://wa.me/${nomorWA}?text=${pesanEncoded}`;
       
       window.open(urlWA, '_blank');
